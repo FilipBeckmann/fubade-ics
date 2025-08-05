@@ -60,7 +60,7 @@ def parse_games(content: str) -> list[dict]:
             venue = row.select('td[colspan="3"]')[0].text.strip()
             current_game["venue"] = venue
 
-    if current_game:
+    if current_game and not skip_game:
         games.append(current_game)
 
     return games
